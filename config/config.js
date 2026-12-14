@@ -16,5 +16,14 @@ module.exports = {
   production: {
     url: process.env.DB_URI,
     dialect: "mysql",
+    dialectOptions:
+      env.nodeEnv === "production"
+        ? {
+            ssl: {
+              require: true,
+              rejectUnauthorized: false,
+            },
+          }
+        : {},
   },
 };
